@@ -32,7 +32,6 @@
 ### Task 3.2: Create User Profiles Table (30 min)
 - Update `sql/schema.sql` with `user_profiles` table:
   - user_id (PK)
-  - total_watches (INT)
   - total_ratings (INT)
   - avg_rating (FLOAT)
   - last_activity (TIMESTAMP)
@@ -50,7 +49,7 @@
 ### Task 3.4: Implement Event Validation (2 hours)
 - Filter invalid events:
   - Missing required fields (user_id, movie_id, event_type)
-  - Invalid event types
+  - Invalid event types (must be "rate")
   - Out-of-range ratings (not between 1-5)
   - Invalid timestamps
 - Log rejected events for debugging
@@ -60,8 +59,7 @@
 ### Task 3.5: Add Aggregation Logic (3 hours)
 - Group events by user_id in 30-second windows
 - Calculate per-user metrics:
-  - Count of watch events → total_watches
-  - Count of rate events → total_ratings
+  - Count of rating events → total_ratings
   - Average rating → avg_rating
   - Latest timestamp → last_activity
 - Handle window operations (tumbling windows)
@@ -148,8 +146,6 @@ psql -U postgres -h localhost -d movie_recommender \
 
 **Input events (30-second window):**
 ```json
-{"user_id": 5, "event_type": "watch", "movie_id": 100, "timestamp": "..."}
-{"user_id": 5, "event_type": "watch", "movie_id": 101, "timestamp": "..."}
 {"user_id": 5, "event_type": "rate", "movie_id": 100, "rating": 4.5, "timestamp": "..."}
 {"user_id": 5, "event_type": "rate", "movie_id": 101, "rating": 3.5, "timestamp": "..."}
 ```
@@ -157,7 +153,6 @@ psql -U postgres -h localhost -d movie_recommender \
 **Output (database update):**
 ```sql
 user_id: 5
-total_watches: 2
 total_ratings: 2
 avg_rating: 4.0
 last_activity: 2025-11-20T14:35:22
@@ -208,7 +203,7 @@ docker exec -it kafka kafka-consumer-groups.sh \
 ### Verify Database Updates
 ```sql
 -- Check if profiles are updating
-SELECT user_id, total_watches, total_ratings, last_activity 
+SELECT user_id, total_ratings, last_activity 
 FROM user_profiles 
 ORDER BY last_activity DESC 
 LIMIT 20;

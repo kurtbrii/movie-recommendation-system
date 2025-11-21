@@ -36,23 +36,21 @@
 
 ### Task 2.3: Build Event Simulator Producer (3 hours)
 - Write `src/event_simulator.py`
-- Generate realistic user events:
+- Generate realistic user rating events:
   - 100 simulated users (user_id: 1-100)
   - Random movie selections from database
-  - Event types: watch, rate, skip
-  - Realistic event sequences (watch → complete → rate)
+  - Event type: rate (ratings only, 1.0-5.0)
 - Send events to Kafka at 1-10 events/second
 - Add JSON serialization
 - Include error handling and logging
 
 ### Task 2.4: Implement User Behavior Logic (2 hours)
-- Track per-user state (movies already watched)
-- Generate logical event sequences:
-  - User watches movie → completes → rates
-  - Don't repeat same movie immediately
-  - Mix of active (frequent events) and inactive users
-- Weight event types realistically (80% watch, 15% rate, 5% skip)
-- Add timestamps for each event
+- Track per-user state (movies already rated)
+- Business rules for ratings-only simulation:
+  - Avoid duplicate ratings for the same user-movie within a short window
+  - Mix of active (frequent raters) and inactive users
+  - Sample ratings from a realistic distribution (e.g., mean ~3.5, stdev ~0.8, clipped to [1,5])
+  - Add timestamps for each event
 
 ### Task 2.5: Build Simple Consumer (1 hour)
 - Write `src/simple_consumer.py`
@@ -165,7 +163,7 @@ By end of Phase 2, you'll understand:
 
 ### Producer Validation
 ```bash
-# Watch events being produced
+# View rating events being produced
 docker exec -it kafka kafka-console-consumer.sh \
   --bootstrap-server localhost:9092 \
   --topic user-events \

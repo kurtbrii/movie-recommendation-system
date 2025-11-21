@@ -14,7 +14,7 @@ Build a streaming pipeline that generates movie recommendations based on simulat
 ```
 
 **Components:**
-1. **Event Simulator (Python):** Generates fake user events (watch, rate, skip)
+1. **Event Simulator (Python):** Generates user rating events
 2. **Kafka:** Message broker storing event stream
 3. **Spark Streaming:** Processes events, updates user profiles
 4. **Recommendation Engine:** Collaborative filtering algorithm
@@ -42,7 +42,7 @@ Build a streaming pipeline that generates movie recommendations based on simulat
 {
   "user_id": 123,
   "movie_id": 456,
-  "event_type": "watch|rate|skip",
+  "event_type": "rate",
   "rating": 4.5,
   "timestamp": "2025-11-20T10:30:00"
 }
@@ -57,7 +57,6 @@ Build a streaming pipeline that generates movie recommendations based on simulat
 
 **user_profiles:**
 - user_id (PK)
-- total_watches
 - total_ratings
 - last_activity
 
@@ -112,7 +111,7 @@ Build a streaming pipeline that generates movie recommendations based on simulat
 2. Create topic: `user-events`
 3. Write producer script:
    - Simulates 100 users
-   - Generates random watch/rate/skip events
+   - Generates random rating events only
    - Sends to Kafka (1-10 events/second)
 4. Write simple consumer:
    - Reads from Kafka
@@ -137,7 +136,7 @@ Build a streaming pipeline that generates movie recommendations based on simulat
 2. Create Spark Streaming job:
    - Reads from Kafka topic
    - Parses JSON events
-   - Aggregates by user (count watches, average ratings)
+   - Aggregates by user (count ratings, average ratings)
    - Updates `user_profiles` table every 30 seconds
 3. Add event validation (filter invalid events)
 4. Add error handling and logging
@@ -195,7 +194,7 @@ Build a streaming pipeline that generates movie recommendations based on simulat
 
 ## 🔄 System Flow
 
-1. **Event generation:** Simulator sends watch/rate events to Kafka
+1. **Event generation:** Simulator sends rating events to Kafka
 2. **Stream processing:** Spark reads events, updates user profiles in PostgreSQL
 3. **Recommendation trigger:** When user activity threshold met, flag user
 4. **Recommendation calculation:** Separate job reads ratings, runs collaborative filtering

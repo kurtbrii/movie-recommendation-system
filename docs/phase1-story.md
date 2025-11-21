@@ -29,7 +29,7 @@
 
 ### Task 1.2: Download & Explore Data (1 hour)
 - Download MovieLens 100k from https://grouplens.org/datasets/movielens/100k/
-- Extract files: `u.data` (ratings), `u.item` (movies)
+- Extract files: `ratings` (ratings), `@movies.csv` (movies)
 - Open in pandas, understand schema
 - Check: How many users? How many movies? Rating distribution?
 
@@ -42,8 +42,8 @@
 
 ### Task 1.4: Load Data into PostgreSQL (2 hours)
 - Write `src/load_data.py`:
-  - Parse `u.item` → insert into `movies` table
-  - Parse `u.data` → insert into `ratings` table
+  - Parse `@movies.csv` → insert into `movies` table
+  - Parse `ratings` → insert into `ratings` table
 - Handle encoding issues (MovieLens has ISO-8859-1)
 - Run script
 - Validate: Count rows, spot-check data quality
