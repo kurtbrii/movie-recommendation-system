@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import psycopg2
+from sqlalchemy import create_engine
 
 load_dotenv()
 
@@ -13,11 +14,17 @@ class Config:
     DB_PORT = os.getenv("DB_PORT")
 
     @staticmethod
-    def db_connnect():
+    def db_connnect_psycopg2():
         return psycopg2.connect(
             database=Config.DB_NAME,
             user=Config.DB_USER,
             password=Config.DB_PASSWORD,
             host=Config.DB_HOST,
             port=Config.DB_PORT,
+        )
+
+    @staticmethod
+    def db_connnect_sqlalchemy():
+        return create_engine(
+            f"postgresql+psycopg2://{Config.DB_USER}:{Config.DB_PASSWORD}@{Config.DB_HOST}:{Config.DB_PORT}/{Config.DB_NAME}"
         )

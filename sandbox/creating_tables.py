@@ -7,7 +7,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from config import Config
 
-conn = Config.db_connnect()
+conn = Config.db_connnect_psycopg2()
 cursor = conn.cursor()
 
 cursor.execute("SELECT * FROM movies")
