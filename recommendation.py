@@ -1,6 +1,6 @@
 from typing import List, Dict
 
-from config import Config
+from helpers.config import Config
 import pandas as pd
 from sqlalchemy import text
 from surprise import Dataset, Reader, SVD

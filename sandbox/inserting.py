@@ -8,15 +8,19 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from config import Config
+from helpers.config import Config
+from helpers.logging_config import logger
 
 
 conn = Config.db_connnect_psycopg2()
+logger.info("Connected to PostgreSQL database")
 cursor = conn.cursor()
 
 with open("data/movies.csv", "r", encoding="ISO-8859-1") as file:
+    logger.info("Reading movies.csv file")
     reader = csv.DictReader(file)
     for row in reader:
+        logger.info(f"Inserting movie: {row}")
         QUERY = "INSERT INTO movies (movie_id, title, release_year, genres) VALUES (%s, %s, %s, %s)"
         raw_title = row.get("title", "") or ""
         year_match = re.search(r"\((\d{4})\)\s*$", raw_title)
@@ -33,9 +37,11 @@ with open("data/movies.csv", "r", encoding="ISO-8859-1") as file:
         )
         cursor.execute(QUERY, data_to_insert)
 conn.commit()
+logger.info("Committed changes to PostgreSQL database")
 
 
 with open("data/ratings.csv", "r", encoding="ISO-8859-1") as file:
+    logger.info("Reading ratings.csv file")
     reader = csv.DictReader(file)
     for row in reader:
         QUERY = "INSERT INTO ratings (user_id, movie_id, rating, rated_at) VALUES (%s, %s, %s, %s);"
@@ -45,6 +51,7 @@ with open("data/ratings.csv", "r", encoding="ISO-8859-1") as file:
             float(row.get("rating", 0)),
             datetime.fromtimestamp(int(row.get("timestamp", 0))),
         )
+        logger.info(f"Inserting rating: {data_to_insert}")
 
         cursor.execute(QUERY, data_to_insert)
 conn.commit()

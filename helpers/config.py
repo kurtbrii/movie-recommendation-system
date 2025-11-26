@@ -12,6 +12,8 @@ class Config:
     DB_PASSWORD = os.getenv("DB_PASSWORD")
     DB_HOST = os.getenv("DB_HOST")
     DB_PORT = os.getenv("DB_PORT")
+    KAFKA_BOOTSTRAP_SERVER = os.getenv("KAFKA_BOOTSTRAP_SERVER")
+    USER_EVENT_KAFKA_TOPIC = os.getenv("USER_EVENT_KAFKA_TOPIC")
 
     @staticmethod
     def db_connnect_psycopg2():
